@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Form Validation</title>
+    <style>
+      body {
+        font-family:Arial,sans-serif;
+        background-color: #f5f5f5;
+      }
+      form {
+        max-width:500px;
+        margin:50px;
+        padding:20px;
+        background-color: white;
+        border-radius: 10px;
+        box-shadow:0 0 10px rgba(0,0,0,0.1);
+      }
+      label {
+        font-weight: bold;
+      }
+      input {
+        width: 100%;
+        font-size: 16px;
+        padding:10px 0px 10px 10px;
+        margin-top: 5px;
+        margin-bottom: 10px;
+        border-radius: 5px;
+        border:1px solid;
+      }
+      button {
+        width:100%;
+        padding: 10px;
+        font-weight: bold;
+        font-size: 18px;
+        background-color:blue;
+        border:none;
+        border-radius: 10px;
+        color:white;
+      }
+      button:hover {
+        background-color: rgb(91, 91, 254);
+      }
+      input::placeholder {
+        font-size:17px;
+        color:#999 ;
+      }
+      @media(max-width:480px) {
+        input {
+          font-size:14px;
+        }
+        input::placeholder {
+          font-size:12px;
+        }
+        button {
+          font-size:14px;
+          padding:8px;
+        }
+        form {
+          padding:15px;
+          margin:20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!--onsubmit is an event handler-->
+    <form onsubmit="return validateForm()">
+      <div>
+        <label for="fullname">Full Name:</label><br>
+        <input type="text" id="fullname" name="fullname" placeholder="Enter your full name"/><br><br>
+      </div>
+      <div>
+      <label for="email">Email ID:</label><br>
+        <input type="email" id="email" name="email" placeholder="Enter your email"/><br><br>
+      </div>
+      <div>
+      <label for="phone">Phone Number:</label><br>
+        <input type="number" id="phone" name="phone" placeholder="Enter your phone number"/><br><br>
+      </div>
+      <div>
+      <label for="password">Password:</label><br>
+        <input type="password" id="password" name="password" placeholder="Enter your password"/><br><br>
+      </div>
+      <div>
+      <label for="confirmpassword">Confirm Password:</label><br>
+        <input type="password" id="confirmpassword" name="confirmpassword" placeholder="Re-enter your password"/><br><br>
+      </div>
+      <div>
+     <button type="submit">Submit</button>
+      </div>
+    </form>     
+    <script>
+      //calling the function on form submission
+      function validateForm() {
+        let name=document.getElementById("fullname").value;
+        let email=document.getElementById("email").value;
+        let phone=document.getElementById("phone").value;
+        let password=document.getElementById("password").value;
+        let confirmpassword=document.getElementById("confirmpassword").value;
+        //check if the full name has atleast 5 characters
+        if(name.length<5) {
+          alert("Name is too short there must be atleast 5 characters.");
+          return false;
+        }
+        //check if email is valid 
+        if(email.indexOf("@")==-1||email.indexOf("@")==0) {
+          alert("Invalid email.'@' is missing or at the beginning.");
+          return false;
+        }
+        //check phone number is exactly 10 digits or fake
+        if(phone.length!=10||phone=="1234567890") {
+          alert("Please enter a valid 10-digit phone number.");
+          return false;
+        }
+        //check if password is strong
+         if(password.length<8||password.toLowerCase()==="password"||password===name) {
+          alert("Password must be atleast 8 characters,not 'password',and not the same as your name.");
+          return false;
+        }
+        //check if confirm password match the original password
+        if(password!==confirmpassword) {
+          alert("password do not match.");
+          return false;
+        }
+        //if all are valid then show success message and submit form
+        else {
+          alert("All fields are valid.Form submitted successfully.");
+          return true;
+          //Now the form will submit if this is the only check
+        }
+      }
+    </script>
+  </body>
+</html>
